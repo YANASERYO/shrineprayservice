@@ -23,6 +23,41 @@ Spring Bootを使用した神社向け祈願予約管理アプリです。
 * Lombok
 * Git / GitHub
 
+## 起動手順
+
+### 前提
+
+* Java 21
+* PostgreSQL（データベース `shrinepraydb` を作成しておく）
+
+接続情報は `src/main/resources/application.properties` を参照してください。ユーザー名・パスワードは環境変数で設定し、パスワードをコードや README に直接書かないでください。
+
+### 起動
+
+```bash
+./mvnw spring-boot:run
+```
+
+Windows の場合は次のコマンドを使います。
+
+```bat
+mvnw.cmd spring-boot:run
+```
+
+起動後、ブラウザで `http://localhost:8080/` を開きます。
+
+## テストの実行
+
+```bash
+./mvnw test
+```
+
+Windows の場合は `mvnw.cmd test` を実行します。
+
+## 画面スクリーンショット
+
+画面イメージは今後 `docs/` 配下に配置し、この README から相対リンクで案内する予定です。追加する際は、実在の予約データや個人情報が写らないよう、ダミーデータで撮影してください。
+
 ## 業務背景
 
 神社で祈願を行う際は、祝詞で読み上げるため、事前に以下のような情報を把握しておく必要があります。
