@@ -6,6 +6,8 @@ import java.time.LocalTime;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -18,6 +20,7 @@ public class ReservationForm {
 	private String kana;
 	
 	@NotNull(message = "生年月日は必須です")
+	@PastOrPresent(message = "生年月日は今日以前の日付を入力してください")
 	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
 	private LocalDate birthday;
 	
@@ -25,9 +28,11 @@ public class ReservationForm {
 	private String gender;
 	
 	@NotBlank(message = "電話番号は必須です")
+	@Pattern(regexp = "^\\+?[0-9][0-9-]{8,14}$", message = "電話番号は数字とハイフンで入力してください")
 	private String phone;
 	
 	@NotBlank(message = "郵便番号は必須です")
+	@Pattern(regexp = "^\\d{3}-?\\d{4}$", message = "郵便番号は7桁（例：811-3221）で入力してください")
 	private String postalCode;
 	
 	@NotBlank(message = "住所は必須です")
