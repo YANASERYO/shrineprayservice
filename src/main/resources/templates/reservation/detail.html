@@ -62,7 +62,7 @@
 	<tr>
 	    <th>初穂料</th>
 	    <td>
-	        <span th:if="${reservation.prayAmount != null}" th:text="${reservation.prayAmount + '円'}"></span>
+	        <span th:if="${reservation.prayAmount != null}" th:text="${#numbers.formatInteger(reservation.prayAmount, 1, 'COMMA') + '円'}"></span>
 	        <span th:if="${reservation.prayAmount == null}">未登録</span>
 	    </td>
 	</tr>
