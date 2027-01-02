@@ -14,3 +14,9 @@
 	border-top: 2px solid #999;
 	border-bottom: 2px solid #999;
 }
+
+/* 現在表示中の一覧絞り込み */
+.count-area a.active-filter {
+	font-weight: bold;
+	text-decoration: underline;
+}

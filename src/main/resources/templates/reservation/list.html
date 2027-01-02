@@ -14,16 +14,16 @@
     <a href="/reservations/new">新しい予約を登録</a>
 </p>
 <div class="count-area">
-	<a th:href="@{/staff/reservations(filter='today')}">
+	<a th:href="@{/staff/reservations(filter='today')}" th:classappend="${filter == 'today'} ? 'active-filter'" th:attr="aria-current=${filter == 'today'} ? 'page' : null">
 	    今日の未祈願（<span th:text="${todayUnprayedCount}">0</span>）
 	</a>
-	<a th:href="@{/staff/reservations(filter='future')}">
+	<a th:href="@{/staff/reservations(filter='future')}" th:classappend="${filter == 'future'} ? 'active-filter'" th:attr="aria-current=${filter == 'future'} ? 'page' : null">
 	    翌日以降（<span th:text="${futureUnprayedCount}">0</span>）
 	</a>
-	<a th:href="@{/staff/reservations(filter='prayed')}">
+	<a th:href="@{/staff/reservations(filter='prayed')}" th:classappend="${filter == 'prayed'} ? 'active-filter'" th:attr="aria-current=${filter == 'prayed'} ? 'page' : null">
 	    祈願済（<span th:text="${prayedCount}">0</span>）
 	</a>
-	<a th:href="@{/staff/reservations(filter='all')}">
+	<a th:href="@{/staff/reservations(filter='all')}" th:classappend="${filter == 'all'} ? 'active-filter'" th:attr="aria-current=${filter == 'all'} ? 'page' : null">
 	    全件（<span th:text="${allCount}">0</span>）
 	</a>
 </div>
@@ -96,6 +96,7 @@
 					th:id="${'prayForm__' + reservation.id}"
 					th:action="@{/staff/reservations/{id}/pray(id=${reservation.id})}"
 					method="post">
+					<input type="hidden" name="filter" th:value="${filter}">
 					<button type="submit">祈願済にする</button>
 				</form>
 				<span th:if="${reservation.prayed}">完了</span>

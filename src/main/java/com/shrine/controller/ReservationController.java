@@ -195,12 +195,18 @@ public class ReservationController {
     
     //祈願済にする
     @PostMapping("/staff/reservations/{id}/pray")
-	public String markAsPrayed(@PathVariable Long id,@RequestParam Integer prayAmount,HttpSession session) {
+	public String markAsPrayed(@PathVariable Long id,@RequestParam Integer prayAmount,
+			@RequestParam(defaultValue = "today") String filter,HttpSession session) {
     		if (session.getAttribute("loginUser") == null) {
             return "redirect:/login";
         }
     		reservationService.markAsPrayed(id,prayAmount);
-    				return "redirect:/staff/reservations";
+    		// 祈願済にした後も、見ていた一覧の絞り込み条件を維持する
+    		String safeFilter = switch (filter) {
+    			case "today", "future", "prayed", "all" -> filter;
+    			default -> "today";
+    		};
+    		return "redirect:/staff/reservations?filter=" + safeFilter;
     }
 		
 }
